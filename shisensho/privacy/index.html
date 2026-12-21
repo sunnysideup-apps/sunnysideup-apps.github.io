@@ -44,12 +44,13 @@
       <li>今日のパズルをクリアした日付(連続日数の表示に使います)</li>
       <li>記録(クリア数、合計時間、最短時間、ヒントの使用数)</li>
       <li>「詰みの予告」の設定</li>
+      <li>点棒の残り本数と、その本数になった時刻(30分ごとに1本ずつ戻る計算に使います)</li>
     </ul>
     <p>書き込み中には一時ファイル progress.json.tmp を使います。progress.json が読めない状態になった場合は、その内容を progress.json.bad として残します。</p>
     <p>購入状況(広告を消す購入の有無)は SharedPreferences の settings に、アプリ評価のお願いの記録(起動回数と、お願い済みかどうか)は SharedPreferences の review_prompt に、それぞれ端末内にのみ保存されます。インタースティシャル広告の表示間隔の判断に使う記録(最後に表示した時刻と、その後のクリア数)は保存せず、アプリを終了すると消えます。アプリをアンインストールすると、これらの情報は削除されます。</p>
 
     <h3>3. Android のバックアップ</h3>
-    <p>本アプリは Android のバックアップ(クラウドバックアップおよび端末間データ移行)を有効にしています。バックアップ設定では、progress.json のみを対象としています。そのため、ステージの進み具合、遊んでいる途中のパズル、記録、詰みの予告の設定は、Google アカウントへのバックアップや新しい端末への移行時に復元される場合があります。</p>
+    <p>本アプリは Android のバックアップ(クラウドバックアップおよび端末間データ移行)を有効にしています。バックアップ設定では、progress.json のみを対象としています。そのため、ステージの進み具合、遊んでいる途中のパズル、記録、詰みの予告の設定、点棒の残り本数は、Google アカウントへのバックアップや新しい端末への移行時に復元される場合があります。</p>
     <p>購入状況とアプリ評価のお願いの記録(SharedPreferences)、一時ファイル、広告の同意の情報はバックアップの対象外です。購入状況は新しい端末で Google Play に照会し直します。バックアップは Google が管理しており、当社はその内容にアクセスできません。バックアップは端末の設定(<em>Google → バックアップ</em>など)で無効にできます。</p>
 
     <h3>4. 権限の利用</h3>
@@ -63,11 +64,12 @@
     <p>本アプリは、連絡先、位置情報、カメラ、マイク、カレンダー、ストレージ、通知の権限を要求しません。</p>
 
     <h3>5. 広告(Google AdMob)と同意</h3>
-    <p>本アプリは Google AdMob で次の広告を表示します。アプリ起動時の広告と、動画を見て報酬を得る広告(リワード広告)はありません。広告は音声を消した状態で再生されます。</p>
+    <p>本アプリは Google AdMob で次の広告を表示します。アプリ起動時の広告はありません。広告は音声を消した状態で再生されます。</p>
     <ul>
       <li>バナー広告: 画面の下部</li>
       <li>インタースティシャル(全画面)広告: ステージのクリア画面から次へ進むときだけ。前回の表示から3分以上経ち、かつ2回以上クリアした場合に限ります。パズルの途中、手詰まりのとき、パズルをやめてホーム画面に戻るときには表示しません。</li>
       <li>ネイティブ広告: ホーム画面からアプリを終了するときの確認画面の中</li>
+      <li>リワード(動画)広告: 点棒が足りないときの画面で、利用者が「動画を見て点棒を12本もらう」を選んだときだけ。最後まで見ると、本アプリが点棒を12本加えます。</li>
     </ul>
     <p>広告の配信・計測・不正防止のため、Google Mobile Ads SDK は次の情報を自動的に収集します。</p>
     <ul>
@@ -78,10 +80,10 @@
     </ul>
     <p>これらは広告、分析、不正防止の目的で収集され、TLS で暗号化して送信されます。出典: <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">Google Play のデータ開示 (Google AdMob)</a>(本アプリが使用する Google Mobile Ads SDK 25.6.0 は、このページが対象とする最新バージョンです)。広告 ID は、端末の設定から利用者がリセットまたは削除できます。</p>
     <p>本アプリは起動時に Google の同意管理プラットフォーム(UMP)で同意が必要かどうかを確認し、必要な場合に同意フォームを表示します。本アプリは、Google の同意管理プラットフォームが広告のリクエストを許可した場合にのみ、広告の SDK を初期化します。同意の選択を変更する手段が必要な地域では、設定画面に「プライバシー設定」の項目が表示されます。</p>
-    <p>広告を消す購入をすると、本アプリはバナー広告、インタースティシャル広告、ネイティブ広告のいずれも表示しません。詳しくは <a href="https://policies.google.com/technologies/partner-sites">Google のサービスを使用するサイトやアプリから収集した情報の Google による使用</a>をご覧ください。</p>
+    <p>広告を消す購入をすると、本アプリはバナー広告、インタースティシャル広告、ネイティブ広告、リワード広告のいずれも表示せず、点棒は無制限になります。詳しくは <a href="https://policies.google.com/technologies/partner-sites">Google のサービスを使用するサイトやアプリから収集した情報の Google による使用</a>をご覧ください。</p>
 
     <h3>6. 購入(Google Play)</h3>
-    <p>広告を消す購入(月額サブスクリプション remove_ads、買い切り remove_ads_lifetime、応援用の買い切り remove_ads_support)は Google Play の課金システムで処理されます。どれを購入しても内容は同じで、すべての広告が表示されなくなります。当社は支払い情報を受け取りません。本アプリは、購入済みかどうかを Google Play に照会し、広告を消します。サブスクリプションの解約は Google Play で行えます。<a href="https://policies.google.com/privacy">Google のプライバシーポリシー</a>が適用されます。</p>
+    <p>広告を消す購入(月額サブスクリプション remove_ads、買い切り remove_ads_lifetime、応援用の買い切り remove_ads_support)は Google Play の課金システムで処理されます。どれを購入しても内容は同じで、すべての広告が表示されなくなり、点棒が無制限になります。当社は支払い情報を受け取りません。本アプリは、購入済みかどうかを Google Play に照会し、広告を消します。サブスクリプションの解約は Google Play で行えます。<a href="https://policies.google.com/privacy">Google のプライバシーポリシー</a>が適用されます。</p>
 
     <h3>7. アプリ評価のお願い(Google Play アプリ内レビュー)</h3>
     <p>本アプリを3回以上起動し、かつパズルを3回以上クリアした利用者に、クリア画面で Google Play のアプリ内レビューの画面を一度だけ表示するよう依頼します。表示するかどうかの判断と画面の処理は Google Play が行います。また、設定画面の項目と、終了時の確認画面の「レビューする」ボタンから、Google Play の本アプリのページを開けます。本アプリがこれらの機能を通じて当社に情報を送信することはありません。</p>
@@ -120,12 +122,13 @@
       <li>The dates on which you solved the daily puzzle (used to show your streak)</li>
       <li>Statistics (puzzles cleared, total time, best time, hints used)</li>
       <li>The "dead-end warning" setting</li>
+      <li>The number of tenbou (point sticks) left and the time it was reached (used to add one back every 30 minutes)</li>
     </ul>
     <p>While writing, the App uses a temporary file, progress.json.tmp. If progress.json cannot be read, the App keeps its contents as progress.json.bad.</p>
     <p>Your purchase status (whether you own a purchase that removes ads) is stored in the SharedPreferences file settings, and the record of the rating request (launch count and whether you were already asked) in the SharedPreferences file review_prompt, both only on your device. The record used to space out interstitial ads (time an ad was last shown and puzzles cleared since then) is not saved and is discarded when the App is closed. This data is deleted when you uninstall the App.</p>
 
     <h3>3. Android backup</h3>
-    <p>The App has Android backup (cloud backup and device-to-device transfer) turned on. Its backup rules include only progress.json. Your stage progress, puzzles in progress, statistics and dead-end warning setting may therefore be restored from your Google account or to a new device.</p>
+    <p>The App has Android backup (cloud backup and device-to-device transfer) turned on. Its backup rules include only progress.json. Your stage progress, puzzles in progress, statistics, dead-end warning setting and tenbou count may therefore be restored from your Google account or to a new device.</p>
     <p>The purchase status and rating request record (SharedPreferences), temporary files and ad consent information are not included in the backup. On a new device, purchase status is checked again with Google Play. Backups are controlled by Google and we cannot access them. You can turn backup off in your device settings (for example <em>Google → Backup</em>).</p>
 
     <h3>4. Permissions</h3>
@@ -139,11 +142,12 @@
     <p>The App does not request permissions for contacts, location, camera, microphone, calendar, storage or notifications.</p>
 
     <h3>5. Advertising (Google AdMob) and consent</h3>
-    <p>The App shows the following ads through Google AdMob. It has no app open ads and no rewarded ads. Ads play with sound muted.</p>
+    <p>The App shows the following ads through Google AdMob. It has no app open ads. Ads play with sound muted.</p>
     <ul>
       <li>Banner ads: at the bottom of the screen</li>
       <li>Interstitial (full-screen) ads: only when you move on from the stage-cleared screen, and only if at least 3 minutes have passed since the last one and you have cleared at least 2 puzzles since then. They are never shown during a puzzle, at a dead end, or when you leave a puzzle for the home screen.</li>
       <li>Native ads: inside the confirmation screen shown when you exit the App from the home screen</li>
+      <li>Rewarded (video) ads: only when you choose "Watch a video to get 12 tenbou" (動画を見て点棒を12本もらう) on the screen shown when you run out of tenbou. If you watch to the end, the App adds 12 tenbou.</li>
     </ul>
     <p>To serve and measure ads and to prevent fraud, the Google Mobile Ads SDK automatically collects:</p>
     <ul>
@@ -154,10 +158,10 @@
     </ul>
     <p>This data is collected for advertising, analytics and fraud prevention, and is encrypted in transit using TLS. Source: <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">Google Play data disclosure (Google AdMob)</a> (the Google Mobile Ads SDK 25.6.0 used by the App is the latest version that page covers). You can reset or delete your advertising ID in your device settings.</p>
     <p>At launch the App checks through Google's consent platform (UMP) whether consent is required, and shows a consent form when it is. The App initializes the ads SDK only when the consent platform reports that ads may be requested. In regions where a way to change your choice is required, the settings screen shows a "Privacy settings" (プライバシー設定) item.</p>
-    <p>If you buy a purchase that removes ads, the App no longer shows banner, interstitial or native ads. More information: <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use our services</a>.</p>
+    <p>If you buy a purchase that removes ads, the App no longer shows banner, interstitial, native or rewarded ads, and tenbou become unlimited. More information: <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use our services</a>.</p>
 
     <h3>6. Purchases (Google Play)</h3>
-    <p>Purchases that remove ads (the monthly subscription remove_ads, the one-time purchase remove_ads_lifetime and the one-time supporter purchase remove_ads_support) are processed by Google Play Billing. All three give the same benefit: no ads at all. We do not receive your payment details. The App checks with Google Play whether you own a purchase and turns ads off. You can cancel the subscription in Google Play. <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> applies.</p>
+    <p>Purchases that remove ads (the monthly subscription remove_ads, the one-time purchase remove_ads_lifetime and the one-time supporter purchase remove_ads_support) are processed by Google Play Billing. All three give the same benefit: no ads at all and unlimited tenbou. We do not receive your payment details. The App checks with Google Play whether you own a purchase and turns ads off. You can cancel the subscription in Google Play. <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> applies.</p>
 
     <h3>7. Rating request (Google Play in-app review)</h3>
     <p>For users who have launched the App at least three times and cleared at least three puzzles, the App asks Google Play once, on the cleared screen, to show the in-app review screen. Google Play decides whether to show it and handles the screen. An item in settings and the "Review" (レビューする) button on the exit confirmation screen open the App's page in Google Play. The App does not send any data to us through these features.</p>

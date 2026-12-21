@@ -30,7 +30,7 @@
     <p>SunnysideUp(이하 "회사")은 「Last Cushion: 치면서 배우는 3쿠션 코칭」 앱(기기에 표시되는 이름: 라스트 쿠션, 이하 "앱")을 개발·운영합니다. 이 방침은 앱이 이용하는 정보와 그 처리 방법을 설명합니다.</p>
 
     <h3>1. 회사가 직접 수집하는 개인정보</h3>
-    <p>앱은 회원가입과 로그인이 없으며 이름, 전화번호, 이메일 등 개인정보를 수집하지 않습니다. 진행 중인 경기, 연습 배치, 경기 기록(경기 수, 승·무·패, 점수, 이닝, 평균, 하이런), 새 경기 설정은 기기 안의 앱 전용 파일(progress.json)에 저장되고 회사 서버로 전송되지 않습니다. 광고 제거 구매 여부와 앱 실행 횟수·리뷰 요청 여부도 기기 안에만 저장됩니다.</p>
+    <p>앱은 회원가입과 로그인이 없으며 이름, 전화번호, 이메일 등 개인정보를 수집하지 않습니다. 진행 중인 경기, 연습 배치, 경기 기록(경기 수, 승·무·패, 점수, 이닝, 평균, 하이런), 새 경기 설정, 남은 초크 수와 충전 기준 시각은 기기 안의 앱 전용 파일(progress.json)에 저장되고 회사 서버로 전송되지 않습니다. 광고 제거 구매 여부와 앱 실행 횟수·리뷰 요청 여부도 기기 안에만 저장됩니다.</p>
 
     <h3>2. 경기와 인터넷 이용</h3>
     <p>공의 움직임 계산, AI 대국, 빗나간 샷 해설은 모두 기기 안에서 처리되므로 경기와 연습은 인터넷 없이 할 수 있습니다. 인터넷은 광고와 결제 확인에만 씁니다. 앱이 요청하는 권한은 인터넷·네트워크 상태 확인, Google Play 결제, 그리고 광고 SDK가 추가하는 광고 ID 관련 권한(AD_ID, 광고 서비스 권한)과 백그라운드 작업 권한(WAKE_LOCK, FOREGROUND_SERVICE)입니다. 위치, 연락처, 카메라, 마이크, 저장소 권한은 요청하지 않습니다.</p>
@@ -39,7 +39,7 @@
     <p>기기에서 Android 백업을 켜 두었다면 경기 기록 파일(progress.json)만 이용자의 Google 계정 백업과 새 기기로의 데이터 이전에 포함됩니다. 광고 동의와 구매 상태는 백업하지 않고 기기마다 새로 확인합니다. 이 백업은 Google이 관리하며 회사는 볼 수 없습니다. 기기의 설정에서 백업을 끌 수 있습니다.</p>
 
     <h3>4. 광고(Google AdMob)와 개인정보 처리 위탁·제3자 제공</h3>
-    <p>앱은 Google Mobile Ads SDK(버전 25.6.0)로 Google AdMob 광고를 표시합니다. 광고는 화면 아래 배너, 이긴 경기를 마치고 넘어갈 때의 전면 광고(3분에 한 번까지), 앱을 닫을 때 나오는 네이티브 광고입니다. 앱 열기 광고와 보상형 광고는 없으며, 모든 광고는 소리가 꺼진 채로 나옵니다. Google은 광고 제공·측정과 부정 이용 방지를 위해 다음 정보를 수집·처리할 수 있습니다.</p>
+    <p>앱은 Google Mobile Ads SDK(버전 25.6.0)로 Google AdMob 광고를 표시합니다. 광고는 화면 아래 배너, 이긴 경기를 마치고 넘어갈 때의 전면 광고(3분에 한 번까지), 앱을 닫을 때 나오는 네이티브 광고입니다. 초크가 떨어졌을 때 이용자가 직접 고르면 보상형 광고(영상)를 보여 주고, 끝까지 보면 앱이 초크 10개를 줍니다. 앱 열기 광고는 없으며, 모든 광고는 소리가 꺼진 채로 나옵니다. Google은 광고 제공·측정과 부정 이용 방지를 위해 다음 정보를 수집·처리할 수 있습니다.</p>
     <table>
       <tr><th>받는 자</th><th>항목</th><th>목적</th><th>보유 기간</th></tr>
       <tr><td>Google LLC (Google AdMob)</td><td>광고 ID 등 기기 식별자, IP 기반 대략적 위치, 광고 노출·클릭 등 앱 활동, 앱 성능·오류·기기 정보</td><td>광고 제공·측정, 부정 이용 방지, 분석</td><td>Google 정책에 따름</td></tr>
@@ -48,7 +48,7 @@
     <p>맞춤 광고를 끄거나 광고 ID를 삭제하려면 기기의 <em>설정 → Google → 광고</em>에서 변경할 수 있습니다.</p>
 
     <h3>5. 결제(Google Play)</h3>
-    <p>"광고 제거"는 Google Play 결제 시스템으로 판매합니다. 상품은 월 구독(remove_ads), 평생 구매(remove_ads_lifetime), 평생 구매·개발 응원(remove_ads_support) 세 가지이며 혜택은 모두 같습니다(모든 광고 제거). 회사는 결제 카드 정보를 받지 않으며, 앱은 Google Play에 구매 여부만 확인합니다. 구독은 Google Play에서 언제든 해지할 수 있습니다.</p>
+    <p>"광고 제거"는 Google Play 결제 시스템으로 판매합니다. 상품은 월 구독(remove_ads), 평생 구매(remove_ads_lifetime), 평생 구매·개발 응원(remove_ads_support) 세 가지이며 혜택은 모두 같습니다(모든 광고 제거, 초크 무제한). 회사는 결제 카드 정보를 받지 않으며, 앱은 광고를 끄고 초크를 무제한으로 하기 위해 Google Play에 구매 여부만 확인합니다. 구독은 Google Play에서 언제든 해지할 수 있습니다.</p>
 
     <h3>6. 평가 요청</h3>
     <p>앱을 3번 이상 실행하고 경기에서 이기거나 빗나간 샷 해설로 득점 길을 본 일이 3번 이상이면, 승리 결과 화면이나 해설 화면에서 Google Play 인앱 리뷰 창으로 한 번 평가를 요청할 수 있습니다. 설정의 "리뷰 남기기"와 종료 창의 "리뷰하기"는 Play 스토어를 엽니다. 평가와 리뷰는 Google Play가 처리하며 앱 안에서 회사가 받지 않습니다.</p>
@@ -87,7 +87,7 @@
     <p>SunnysideUp ("we") develops and operates the app "Last Cushion: 치면서 배우는 3쿠션 코칭" (shown on the device as 라스트 쿠션, the "app"). This policy explains what information the app uses and how it is handled.</p>
 
     <h3>1. Information we collect directly</h3>
-    <p>The app has no sign-up or login and does not collect personal information such as your name, phone number or email. The match in progress, your practice layout, your match records (games, wins, draws, losses, points, innings, average, high run) and your new-match settings are stored in a private app file on your device (progress.json) and are never sent to our servers. Whether you own ad removal, how many times the app has been opened and whether a review was requested are also stored only on your device.</p>
+    <p>The app has no sign-up or login and does not collect personal information such as your name, phone number or email. The match in progress, your practice layout, your match records (games, wins, draws, losses, points, innings, average, high run), your new-match settings, and your remaining chalk count with its refill time are stored in a private app file on your device (progress.json) and are never sent to our servers. Whether you own ad removal, how many times the app has been opened and whether a review was requested are also stored only on your device.</p>
 
     <h3>2. Play and internet use</h3>
     <p>Ball physics, AI matches and missed-shot explanations are all computed on your device, so you can play and practice offline. The internet is used only for ads and to check purchases. The app requests internet and network-state access, Google Play billing, and the advertising-ID permissions (AD_ID, ad services) and background-work permissions (WAKE_LOCK, FOREGROUND_SERVICE) added by the ads SDK. It does not request location, contacts, camera, microphone or storage permissions.</p>
@@ -96,12 +96,12 @@
     <p>If Android backup is turned on for your device, only the match record file (progress.json) is included in your Google account backup and in transfers to a new device. Ad consent and purchase status are not backed up and are checked again on each device. Google manages this backup and we cannot see it. You can turn backup off in your device settings.</p>
 
     <h3>4. Advertising (Google AdMob)</h3>
-    <p>The app shows Google AdMob ads using the Google Mobile Ads SDK (version 25.6.0): a banner at the bottom of the screen, a full-screen ad when you move on after winning a match (at most once every 3 minutes), and a native ad when you close the app. There are no app-open ads and no rewarded ads, and all ads are muted. Google may collect and process the following for ad delivery, measurement and fraud prevention: device identifiers such as the advertising ID, approximate location derived from the IP address, in-app activity such as ad views and clicks, and app performance, crash and device information.</p>
+    <p>The app shows Google AdMob ads using the Google Mobile Ads SDK (version 25.6.0): a banner at the bottom of the screen, a full-screen ad when you move on after winning a match (at most once every 3 minutes), and a native ad when you close the app. When you run out of chalk and choose to, the app shows a rewarded video ad, and gives you 10 chalk on your device if you watch it to the end. There are no app-open ads, and all ads are muted. Google may collect and process the following for ad delivery, measurement and fraud prevention: device identifiers such as the advertising ID, approximate location derived from the IP address, in-app activity such as ad views and clicks, and app performance, crash and device information.</p>
     <p>In regions where the law requires it, such as the European Economic Area and the UK, the app asks for your consent through Google's consent form (UMP) and starts the ads SDK only once ads may be requested. You can change your choice at any time under <em>Settings → Privacy options</em> in the app. See <a href="https://policies.google.com/technologies/partner-sites">Google's policy</a> for details.</p>
     <p>To turn off personalized ads or delete your advertising ID, use <em>Settings → Google → Ads</em> on your device.</p>
 
     <h3>5. Purchases (Google Play)</h3>
-    <p>"Remove ads" is sold through Google Play billing as a monthly subscription (remove_ads), a lifetime purchase (remove_ads_lifetime) or a lifetime supporter purchase (remove_ads_support). All three give the same benefit: every ad is removed. We do not receive your card details; the app only checks with Google Play whether a purchase exists. You can cancel a subscription at any time in Google Play.</p>
+    <p>"Remove ads" is sold through Google Play billing as a monthly subscription (remove_ads), a lifetime purchase (remove_ads_lifetime) or a lifetime supporter purchase (remove_ads_support). All three give the same benefit: every ad is removed and chalk becomes unlimited. We do not receive your card details; the app only checks with Google Play whether a purchase exists, to turn ads off and make chalk unlimited. You can cancel a subscription at any time in Google Play.</p>
 
     <h3>6. Ratings</h3>
     <p>After the app has been opened at least 3 times and you have won a match or seen a scoring path in a missed-shot explanation at least 3 times, the app may ask once for a rating with Google Play's in-app review, on a winning result screen or an explanation screen. "Rate the app" in Settings and "Rate" in the exit dialog open the Play Store. Ratings and reviews are handled by Google Play; we do not receive them inside the app.</p>

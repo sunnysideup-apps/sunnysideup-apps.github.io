@@ -33,12 +33,12 @@
     <p>앱은 회원가입과 로그인이 없으며 이름, 전화번호, 이메일 등 개인정보를 수집하지 않습니다. 가계부 내역(금액, 가맹점, 카드·계좌, 시각, 카테고리, 메모), 카드 실적 기준, 예산과 알림 설정, 기록하지 않을 카드·계좌 목록은 이용자의 기기에만 저장되고 회사 서버로 전송되지 않습니다. 회사는 서버를 운영하지 않습니다.</p>
 
     <h3>2. 알림 접근 권한(결제 알림 자동 기록)</h3>
-    <p>이용자가 알림 접근을 허용하면, 앱은 기기에 올라오는 알림의 제목과 본문을 살펴 결제·입금·출금·이체 알림에서 금액, 가맹점, 카드·계좌, 시각을 읽어 가계부에 기록합니다. 알림을 보낸 앱으로 대상을 한정하지 않으므로, 카드사·은행 앱뿐 아니라 카카오톡 알림톡처럼 다른 앱으로 온 결제 알림도 기록될 수 있습니다.</p>
-    <p>금액과 결제 관련 낱말(승인, 결제, 출금, 입금 등)이 있고, 카드사·은행 등 금융기관 이름이 있거나 앱이 알고 있는 금융 앱(토스, 카카오뱅크, 카카오페이, 네이버페이, 주요 은행 앱 등)이 보낸 계좌 거래 알림만 처리합니다. 광고·이벤트 알림, 출금 예정·실패 안내와 그 밖의 알림은 저장하지 않습니다. 카카오톡으로 온 알림 가운데 보낸 쪽 이름에 금융기관 이름이 없는 것은 대화일 수 있어 "확인 필요"로 표시합니다.</p>
+    <p>이용자가 알림 접근을 허용하면, 앱은 기기에 올라오는 알림의 제목과 본문을 살펴 결제·입금·출금·이체 알림에서 금액, 가맹점, 카드·계좌, 시각을 읽어 가계부에 기록합니다.</p>
+    <p>금액과 결제 관련 낱말(승인, 결제, 출금, 입금 등)이 있고, 카드사·은행 등 금융기관 이름이 있거나 앱이 알고 있는 금융 앱(토스, 카카오뱅크, 카카오페이, 네이버페이, 주요 은행 앱 등)이 보낸 계좌 거래 알림만 처리합니다. 광고·이벤트 알림, 출금 예정·실패 안내와 그 밖의 알림은 저장하지 않습니다.</p>
     <p>처리할 알림은 보낸 앱의 패키지 이름, 제목, 본문, 시각과 함께 앱 전용 저장소에 잠시 저장했다가 내역으로 옮긴 뒤 지웁니다. 알림에서 금액이나 가맹점을 읽지 못한 경우에는 이용자가 확인할 수 있도록 알림 원문을 해당 내역의 메모에 남깁니다.</p>
     <p>첫 실행 안내에서 알림 접근을 켜면, 그때 알림창에 남아 있던 결제 알림도 같은 기준으로 가져와 기록합니다. 이미 지워진 알림은 가져오지 않습니다.</p>
     <p>내역 수정 화면에서 특정 카드·계좌의 알림을 빼면, 그 카드·계좌 이름이 기기에 저장되고 이후 그 카드·계좌의 알림은 기록하지 않습니다. 뺄 때 이미 자동으로 기록된 내역을 지울지 묻고, 지우기를 고르면 그 카드·계좌로 자동 기록된 내역을 지웁니다(직접 입력한 내역은 남깁니다). 뺀 카드·계좌는 더보기의 "기록하지 않는 카드·계좌"에서 다시 기록하도록 바꿀 수 있습니다.</p>
-    <p>앱은 문자 메시지(SMS) 읽기 권한을 쓰지 않습니다. 다만 문자 앱이 띄운 알림도 위 기준에 맞으면 다른 알림과 같이 처리됩니다. 알림 접근은 기기 설정에서 언제든 끌 수 있습니다.</p>
+    <p>앱은 문자 메시지(SMS) 읽기 권한을 쓰지 않습니다. 알림 접근은 기기 설정에서 언제든 끌 수 있습니다.</p>
 
     <h3>3. 자동 분류</h3>
     <p>내역의 카테고리는 앱에 들어 있는 가맹점 사전, 이용자가 고친 기록, 그리고 기기가 지원하는 경우 기기 안에서 동작하는 AI로 정합니다. 이 과정에서 내역이 회사나 외부 서버로 전송되지 않습니다.</p>
@@ -96,12 +96,12 @@
     <p>The app has no sign-up or login and does not collect personal information such as your name, phone number or email. Your ledger entries (amount, merchant, card or account, time, category, memo), card spending targets, budget and notification settings, and the list of cards and accounts you chose not to record are stored only on your device and are never sent to our servers. We do not operate any server.</p>
 
     <h3>2. Notification access (automatic recording of payments)</h3>
-    <p>If you allow notification access, the app checks the title and text of notifications that appear on your device and reads the amount, merchant, card or account and time from payment, deposit, withdrawal and transfer notifications, and records them in your ledger. The app does not limit this to particular sending apps, so payment notifications that arrive through other apps, such as KakaoTalk business messages (알림톡), may be recorded as well as those from card and bank apps.</p>
-    <p>Only notifications that contain an amount and a payment-related word (such as approved, payment, withdrawal or deposit) and that either name a financial institution such as a card company or bank, or are account transaction notifications from a financial app known to the app (such as Toss, KakaoBank, KakaoPay, Naver Pay and major bank apps), are processed. Ad and event notifications, notices of scheduled or failed withdrawals, and all other notifications are not stored. Notifications from KakaoTalk whose sender name does not include a financial institution name may be a conversation, so they are marked "needs review".</p>
+    <p>If you allow notification access, the app checks the title and text of notifications that appear on your device and reads the amount, merchant, card or account and time from payment, deposit, withdrawal and transfer notifications, and records them in your ledger.</p>
+    <p>Only notifications that contain an amount and a payment-related word (such as approved, payment, withdrawal or deposit) and that either name a financial institution such as a card company or bank, or are account transaction notifications from a financial app known to the app (such as Toss, KakaoBank, KakaoPay, Naver Pay and major bank apps), are processed. Ad and event notifications, notices of scheduled or failed withdrawals, and all other notifications are not stored.</p>
     <p>Notifications to be processed are stored briefly in the app's private storage together with the sending app's package name, title, text and time, and are deleted once they have been turned into entries. When the amount or merchant cannot be read, the original notification text is kept in that entry's memo so you can check it.</p>
     <p>When you turn on notification access during the first-run guide, payment notifications still in your notification shade at that time are also imported under the same rules. Notifications that have already been cleared are not imported.</p>
     <p>If you exclude a card or account's notifications on the entry edit screen, that card or account name is saved on your device and its notifications are no longer recorded. When you exclude it, the app asks whether to delete entries already recorded automatically; if you choose to delete them, the entries automatically recorded for that card or account are deleted (entries you added yourself are kept). You can record an excluded card or account again from "Cards and accounts not recorded" in the More tab.</p>
-    <p>The app does not use the permission to read SMS messages. However, a notification shown by a messaging app is processed like any other notification if it meets the rules above. You can turn off notification access at any time in your device settings.</p>
+    <p>The app does not use the permission to read SMS messages. You can turn off notification access at any time in your device settings.</p>
 
     <h3>3. Automatic categorization</h3>
     <p>Categories are assigned using a merchant dictionary built into the app, your own corrections and, where your device supports it, an AI model that runs on the device. Your entries are not sent to us or to any external server in this process.</p>

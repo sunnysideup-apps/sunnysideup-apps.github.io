@@ -29,19 +29,30 @@
     Email: <a href="mailto:hgud55@gmail.com">hgud55@gmail.com</a></p>
 
     <h3>2. Data that stays on your device</h3>
-    <p>The App has no accounts or sign-in. Your rooms, chores (name, room, how often they repeat, minutes, due dates) and the history of chores you finished are stored only on your device. They are never uploaded to our servers or to anyone else. This data is deleted when you delete it in the App, uninstall the App or clear its data.</p>
+    <p>The App has no accounts or sign-in. Your rooms, chores (name, room, how often they repeat, minutes, due dates) and the history of chores you finished are stored on your device. They are never uploaded to our servers. They leave your device only if you turn on family sharing (section 4) or save a backup file (section 5). This data is deleted when you delete it in the App, uninstall the App or clear its data.</p>
     <p>If Android backup is turned on for your device, Android may back up your rooms, chores and history, encrypted, to your Google account, or copy them to a new phone during setup. That backup is controlled by Google and we cannot access it. You can turn it off in your device settings under <em>Google → Backup</em>.</p>
-    <p>The App does not use your contacts, your location, your photos, the camera or the microphone.</p>
+    <p>The App does not use your contacts, your location, your photos, the camera or the microphone. It uses your calendar only if you turn on family sharing.</p>
 
     <h3>3. Reminders and widget</h3>
-    <p>If you turn on reminders, the App schedules them on your device with Android's alarm and notification system. Reminders are created on your device from your chores, and no data is sent to us or to anyone else to show them. On Android 13 and newer, Android asks for notification permission first. You can turn reminders off in the App or in your device settings at any time.</p>
-    <p>The home screen widget shows your chores from the data stored on your device. It does not send any data.</p>
+    <p>Daily reminders are on by default and can be turned off. The App schedules them on your device with Android's background task scheduler (WorkManager) and shows them as notifications. The reminder text (how many chores are due today, how long they take, how many are overdue and their names) is created on your device from your chores, and no data is sent to us or to anyone else to show it. On Android 13 and newer, Android asks for notification permission first. You can turn reminders off in the App or in your device settings at any time.</p>
+    <p>The home screen widget shows today's chores from the data stored on your device, and you can check chores off from it. It does not send any data.</p>
 
-    <h3>4. Backup files</h3>
+    <h3>4. Family sharing (Google Calendar)</h3>
+    <p>Family sharing is off by default. If you turn it on, Android asks for calendar permission. To let you pick a calendar, the App lists the names and accounts of the shared calendars on your device that you can edit; this list stays on your device. You then pick one shared Google calendar, for example the Family calendar of your Google family group, and enter a name for yourself.</p>
+    <p>The App then saves your home in that calendar as events:</p>
+    <ul>
+      <li>One all-day event for each chore, on its next due date. The title shows the room and chore name. The description shows how often it repeats, how many minutes it takes and the name of the family member it is assigned to, followed by a line of data the App reads: chore and room IDs, due and last-done dates, the days the chore was done in the last 60 days, and when it was last changed.</li>
+      <li>One all-day event dated January 1, 2000, holding your room names and the names family members entered.</li>
+      <li>A random code for your home, which the App uses to tell its own events apart from other events in the calendar.</li>
+    </ul>
+    <p>Your device's calendar sync sends these events to Google Calendar, and everyone who has access to that calendar can see and edit them. The App reads only the calendar you picked, and only the events it created. It does not read events in your other calendars. None of this is sent to our servers; family sharing works without any server of ours. Google Calendar is provided by Google under <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
+    <p>If you tap <em>Stop sharing</em>, the App stops reading and writing the calendar. Your phone keeps its rooms and chores, and the events stay in the calendar until you or your family delete them in Google Calendar. If you deny or later revoke calendar permission, only family sharing turns off; everything else keeps working.</p>
+
+    <h3>5. Backup files</h3>
     <p>When you tap <em>Back up to a file</em>, Android's file picker opens and the App saves your rooms, chores and history to a file in the place you choose. When you tap <em>Restore from a file</em>, the App reads only the file you pick. The file is not sent to us. If you save it to a cloud folder, that service's terms apply.</p>
 
-    <h3>5. Advertising (Google AdMob)</h3>
-    <p>The App shows banner, full-screen and native ads through Google AdMob (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland, and Google LLC). Your rooms and chores are never shared with AdMob. To serve and measure ads and to prevent fraud, AdMob may process:</p>
+    <h3>6. Advertising (Google AdMob)</h3>
+    <p>The App shows banner, full-screen and native ads through Google AdMob (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland, and Google LLC). Your rooms, chores and calendar data are never shared with AdMob. To serve and measure ads and to prevent fraud, AdMob may process:</p>
     <ul>
       <li>Device identifiers (the Android advertising ID)</li>
       <li>IP address and approximate location derived from it</li>
@@ -50,28 +61,28 @@
     </ul>
     <p>In the European Economic Area, the United Kingdom and Switzerland, the App asks for your consent through Google's consent platform (UMP) before showing ads. Personalized ads are shown only with your consent (Art. 6(1)(a) GDPR). Without consent, non-personalized ads may be shown based on our legitimate interest in funding the free App (Art. 6(1)(f) GDPR). You can change your choice at any time under <em>Settings → Privacy choices</em> in the App, and you can reset or delete your advertising ID in your device settings under <em>Google → Ads</em>. More information: <a href="https://policies.google.com/technologies/partner-sites">How Google uses data</a>.</p>
 
-    <h3>6. Purchases (Google Play)</h3>
+    <h3>7. Purchases (Google Play)</h3>
     <p>Ad removal is sold through Google Play Billing, as a weekly or yearly subscription or as a one-time purchase (forever or supporter). Every purchase only removes ads. We do not receive your payment details. The App only checks with Google Play which items you own, to turn ads off (Art. 6(1)(b) GDPR). You can cancel a subscription at any time in Google Play. <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> applies.</p>
 
-    <h3>7. Ratings and reviews</h3>
+    <h3>8. Ratings and reviews</h3>
     <p>After you finish all of today's chores, the App may ask Google Play to show its in-app rating window, at most once. If you leave a rating or review, it is handled by Google Play under Google's terms, and we only see it the way it appears on Google Play.</p>
 
-    <h3>8. Contacting us</h3>
+    <h3>9. Contacting us</h3>
     <p>If you tap <em>Contact us</em>, your email app opens with our address. The draft includes the App version, Android version, device model and language, so we can help you. You can edit or delete this before sending. We use your email only to reply to you and delete it when it is no longer needed.</p>
 
-    <h3>9. International transfers</h3>
+    <h3>10. International transfers</h3>
     <p>Google may process data outside your country, in particular in the United States. Google LLC is certified under the EU-U.S. Data Privacy Framework and also uses the European Commission's Standard Contractual Clauses.</p>
 
-    <h3>10. Children</h3>
+    <h3>11. Children</h3>
     <p>The App is not directed to children under 13. We do not knowingly collect personal data from children.</p>
 
-    <h3>11. Retention</h3>
-    <p>Data on your device is kept until you delete it, uninstall the App or clear its data. Data collected by Google is kept and deleted according to Google's policies.</p>
+    <h3>12. Retention</h3>
+    <p>Data on your device is kept until you delete it, uninstall the App or clear its data. Events in a shared calendar are kept until someone with access deletes them. Data collected by Google is kept and deleted according to Google's policies.</p>
 
-    <h3>12. Your rights</h3>
+    <h3>13. Your rights</h3>
     <p>You have the right to access, rectification, erasure, restriction of processing, data portability and objection, and the right to withdraw consent at any time with effect for the future. Because we do not store personal data on our own servers, requests about advertising or purchase data are usually directed to Google. You can contact us at any time at the email address above. You also have the right to lodge a complaint with a data protection supervisory authority.</p>
 
-    <h3>13. Changes</h3>
+    <h3>14. Changes</h3>
     <p>If this policy changes, we will publish the new version on this page and update the date above.</p>
   </section>
 </main>

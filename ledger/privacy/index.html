@@ -26,11 +26,11 @@
   <!-- ===================== 한국어 ===================== -->
   <section class="policy" id="ko" lang="ko">
     <h2>개인정보처리방침</h2>
-    <p class="muted">시행일: 2026년 12월 22일</p>
+    <p class="muted">시행일: 2026년 12월 23일</p>
     <p>SunnysideUp(이하 "회사")은 「밀물가계부」 앱(이하 "앱")을 개발·운영합니다. 이 방침은 앱이 이용하는 정보와 그 처리 방법을 설명합니다.</p>
 
     <h3>1. 회사가 직접 수집하는 개인정보</h3>
-    <p>앱은 회원가입과 로그인이 없으며 이름, 전화번호, 이메일 등 개인정보를 수집하지 않습니다. 가계부 내역(금액, 가맹점, 카드·계좌, 시각, 카테고리, 메모), 카드 실적 기준, 예산과 알림 설정, 기록하지 않을 카드·계좌 목록은 이용자의 기기에만 저장되고 회사 서버로 전송되지 않습니다. 회사는 서버를 운영하지 않습니다.</p>
+    <p>앱은 회원가입과 로그인이 없으며 이름, 전화번호, 이메일 등 개인정보를 수집하지 않습니다. 가계부 내역(금액, 가맹점, 카드·계좌, 시각, 카테고리, 메모), 카드 실적 기준, 예산과 알림 설정, 기록하지 않을 카드·계좌 목록은 이용자의 기기에 저장됩니다. "가계부 함께 쓰기"를 쓰지 않으면 이 정보는 기기 밖으로 전송되지 않습니다. 함께 쓰기를 쓸 때 전송되는 정보는 5항에서 설명합니다.</p>
 
     <h3>2. 알림 접근 권한(결제 알림 자동 기록)</h3>
     <p>이용자가 알림 접근을 허용하면, 앱은 기기에 올라오는 알림의 제목과 본문을 살펴 결제·입금·출금·이체 알림에서 금액, 가맹점, 카드·계좌, 시각을 읽어 가계부에 기록합니다.</p>
@@ -44,44 +44,54 @@
     <p>내역의 카테고리는 앱에 들어 있는 가맹점 사전, 이용자가 고친 기록, 그리고 기기가 지원하는 경우 기기 안에서 동작하는 AI로 정합니다. 이 과정에서 내역이 회사나 외부 서버로 전송되지 않습니다.</p>
 
     <h3>4. 알림</h3>
-    <p>예산, 큰 지출, 하루·주간 요약, 고정지출 결제일, 카드 실적 알림은 이용자의 기기 안에서 계산되고 예약됩니다. 알림 정보는 회사 서버로 전송되지 않으며, 각 알림은 앱 설정에서 켜고 끌 수 있습니다.</p>
+    <p>예산, 큰 지출, 하루·주간 요약, 고정지출 결제일, 카드 실적 알림은 이용자의 기기 안에서 계산되고 예약됩니다. 각 알림은 앱 설정에서 켜고 끌 수 있습니다. 함께 쓰는 사람의 기록 알림은 5항에서 설명합니다.</p>
 
-    <h3>5. 백업(CSV 내보내기)</h3>
+    <h3>5. 가계부 함께 쓰기</h3>
+    <p>이용자가 초대를 만들거나 받은 초대로 들어가면, 최대 4명이 하나의 가계부를 함께 씁니다. 이 기능을 쓰는 동안 다음과 같이 처리됩니다.</p>
+    <p>함께 쓰는 내역, 시작일·이월·예산·카테고리 설정, 각 사람의 이름과 프로필 사진은 기기에서 암호화(AES-256-GCM)한 뒤 Google Firebase(Cloud Firestore, 서울 리전)에 저장해 다른 구성원에게 전달합니다. 암호를 푸는 키는 구성원의 기기에만 있고, 초대 링크로만 전달되며, 회사와 Google은 이 키를 갖고 있지 않아 내용을 볼 수 없습니다. 카드와 카드 실적 기준, 알림 설정, 광고 제거 구매는 각자의 기기에만 남고 공유되지 않습니다.</p>
+    <p>암호화되지 않고 저장되는 운영 정보는 Firebase 익명 로그인 식별자(이름·이메일·전화번호와 연결되지 않음), 공유 가계부 식별자와 구성원 목록, 기록을 올린 시각과 올린 사람의 식별자, 초대의 만료 시각과 사용 여부, 알림을 받기 위한 기기 알림 토큰(Firebase Cloud Messaging)입니다.</p>
+    <p>함께 쓰는 사람이 기록하면, 회사가 Cloudflare Workers에서 운영하는 알림 중계 서버가 이용자의 로그인 토큰과 공유 가계부 식별자를 확인한 뒤, 다른 구성원의 기기에 "새 기록이 있음" 신호만 Firebase Cloud Messaging으로 보냅니다. 신호를 받은 기기가 기록을 직접 받아 풀어서 알림을 띄웁니다. 중계 서버는 기록 내용을 받지도 저장하지도 않습니다. 이 알림은 앱 설정에서 끌 수 있습니다.</p>
+    <p>초대 링크는 만든 뒤 24시간 안에 한 번만 쓸 수 있습니다. 모든 구성원이 받아 간 기록 묶음은 서버에서 지웁니다. 공유 가계부에서 나가면 그 사람의 이름·사진·알림 토큰을 지우고, 마지막 사람이 나가면 공유 가계부를 지웁니다. 나간 뒤에도 각자의 기기에 있는 내역은 남습니다.</p>
+
+    <h3>6. 백업(CSV 내보내기)</h3>
     <p>이용자가 "CSV로 내보내기"를 누르면 내역, 카드와 실적 기준, 카테고리, 알림 설정이 담긴 파일이 만들어지고, 이용자가 고른 앱이나 저장 위치로 전달됩니다. 이후 그 파일의 처리는 이용자가 고른 서비스의 방침을 따릅니다. "CSV에서 복원"을 누르면 이용자가 고른 CSV 파일을 기기 안에서 읽어, 기기에 있는 내역을 그 파일의 내역으로 바꿉니다. 앱의 데이터는 Android 자동 백업에 포함되지 않습니다.</p>
 
-    <h3>6. 광고(Google AdMob)와 개인정보 처리 위탁·제3자 제공</h3>
+    <h3>7. 광고(Google AdMob)와 개인정보 처리 위탁·제3자 제공</h3>
     <p>앱은 Google AdMob으로 광고를 표시합니다. 가계부 내역은 광고에 쓰이지 않으며 Google에 전달되지 않습니다. Google은 광고 제공·측정과 부정 이용 방지를 위해 다음 정보를 수집·처리할 수 있습니다.</p>
     <table>
       <tr><th>받는 자</th><th>항목</th><th>목적</th><th>보유 기간</th></tr>
       <tr><td>Google LLC (Google AdMob)</td><td>광고 ID 등 기기 식별자, IP 기반 대략적 위치, 광고 노출·클릭 등 앱 활동, 앱 성능·오류·기기 정보</td><td>광고 제공·측정, 부정 이용 방지, 분석</td><td>Google 정책에 따름</td></tr>
+      <tr><td>Google LLC (Google Firebase: Cloud Firestore, Authentication, Cloud Messaging)</td><td>함께 쓰기를 쓰는 경우: 암호화된 공유 내역·설정·이름·사진, 익명 로그인 식별자, 공유 가계부 식별자와 구성원 목록, 올린 시각, 초대 만료 시각, 기기 알림 토큰</td><td>공유 가계부 저장·전달, 알림 전송</td><td>공유 가계부에서 나가거나 공유 가계부가 지워질 때까지</td></tr>
+      <tr><td>Cloudflare, Inc. (Cloudflare Workers)</td><td>함께 쓰기를 쓰는 경우: 로그인 토큰, 공유 가계부 식별자, 요청 IP 주소</td><td>함께 쓰는 사람에게 새 기록 알림 전달</td><td>요청 처리 즉시 파기(회사는 별도로 저장하지 않음)</td></tr>
     </table>
+    <p>Google Firebase와 Cloudflare의 서버는 국외에 있을 수 있습니다. Cloud Firestore 데이터는 서울 리전에 저장됩니다.</p>
     <p>유럽경제지역, 영국 등 법률이 요구하는 지역에서는 Google의 동의 화면(UMP)으로 이용자의 동의를 받습니다. 자세한 내용은 <a href="https://policies.google.com/technologies/partner-sites?hl=ko">Google 정책</a>을 참고하세요.</p>
     <p>맞춤 광고를 끄거나 광고 ID를 삭제하려면 기기의 <em>설정 → Google → 광고</em>에서 변경할 수 있습니다.</p>
 
-    <h3>7. 결제와 리뷰(Google Play)</h3>
+    <h3>8. 결제와 리뷰(Google Play)</h3>
     <p>"광고 제거"는 1개월·1년 정기 결제(구독)와 평생 이용·평생 후원 1회 결제로 제공되며, 모두 Google Play 결제 시스템이 처리합니다. 회사는 결제 카드 정보를 받지 않으며, 앱은 Google Play에 구매 여부만 확인합니다. 정기 결제는 Google Play의 구독 관리에서 언제든 해지할 수 있습니다.</p>
     <p>앱을 3번 이상 실행한 뒤, 앱은 Google Play의 리뷰 창을 한 번 요청할 수 있습니다. 리뷰 창은 Google Play가 띄우며, 앱은 이용자가 남긴 평점이나 리뷰 내용을 받지 않습니다.</p>
 
-    <h3>8. 아동의 개인정보</h3>
+    <h3>9. 아동의 개인정보</h3>
     <p>앱은 만 14세 미만 아동을 대상으로 하지 않습니다. 회사는 아동의 개인정보를 의도적으로 수집하지 않습니다.</p>
 
-    <h3>9. 보유 기간과 파기</h3>
-    <p>기기에 저장된 내역과 설정은 이용자가 지우거나 앱을 삭제할 때까지 보관되며, 앱 삭제 시 즉시 파기됩니다. Google이 수집한 정보는 Google의 정책에 따라 보관·파기됩니다.</p>
+    <h3>10. 보유 기간과 파기</h3>
+    <p>기기에 저장된 내역과 설정은 이용자가 지우거나 앱을 삭제할 때까지 보관되며, 앱 삭제 시 즉시 파기됩니다. 함께 쓰기로 서버에 있는 정보는 5항에 적은 때에 지웁니다. Google이 광고를 위해 수집한 정보는 Google의 정책에 따라 보관·파기됩니다.</p>
 
-    <h3>10. 안전성 확보 조치</h3>
-    <p>회사는 이용자의 개인정보를 서버에 보관하지 않습니다. 가계부 내역은 다른 앱이 읽을 수 없는 앱 전용 저장소에만 저장되며, 앱이 주고받는 통신(광고, 결제)은 HTTPS(TLS)로 암호화됩니다.</p>
+    <h3>11. 안전성 확보 조치</h3>
+    <p>가계부 내역은 다른 앱이 읽을 수 없는 앱 전용 저장소에 저장됩니다. 함께 쓰기로 서버에 올라가는 내역·설정·이름·사진은 기기에서 암호화한 뒤 전송되어 회사와 Google도 내용을 볼 수 없습니다. 서버는 구성원만 읽고 쓸 수 있도록 접근을 제한합니다. 앱이 주고받는 모든 통신은 HTTPS(TLS)로 암호화됩니다.</p>
 
-    <h3>11. 이용자의 권리</h3>
-    <p>이용자는 앱에서 내역을 고치거나 지울 수 있고, 알림 접근 권한을 끌 수 있으며, 앱을 삭제해 기기에 저장된 정보를 모두 지울 수 있습니다. 광고 ID는 기기 설정에서 재설정·삭제하거나 맞춤 광고를 거부할 수 있습니다. 그 밖의 문의는 아래 연락처로 할 수 있습니다.</p>
+    <h3>12. 이용자의 권리</h3>
+    <p>이용자는 앱에서 내역을 고치거나 지울 수 있고, 알림 접근 권한을 끌 수 있으며, 앱을 삭제해 기기에 저장된 정보를 모두 지울 수 있습니다. 공유 가계부에서 나가면 서버에 있는 본인의 이름·사진·알림 토큰이 지워집니다. 광고 ID는 기기 설정에서 재설정·삭제하거나 맞춤 광고를 거부할 수 있습니다. 그 밖의 문의는 아래 연락처로 할 수 있습니다.</p>
 
-    <h3>12. 개인정보 보호책임자</h3>
+    <h3>13. 개인정보 보호책임자</h3>
     <p>성명: LIM HYEONSEONG(대표)<br>
     이메일: <a href="mailto:hgud55@gmail.com">hgud55@gmail.com</a></p>
 
-    <h3>13. 방침의 변경</h3>
+    <h3>14. 방침의 변경</h3>
     <p>이 방침이 바뀌면 이 페이지에 게시하고 시행일을 갱신합니다.</p>
 
-    <h3>14. 회사 정보</h3>
+    <h3>15. 회사 정보</h3>
     <p>써니사이드업(SunnysideUp, 개인사업자) · 대표 임현성(LIM HYEONSEONG) · 사업자등록번호 189-36-01558<br>
     서울특별시 강동구 상암로15길 38-11, 204호 (05261)</p>
   </section>
@@ -89,11 +99,11 @@
   <!-- ===================== English ===================== -->
   <section class="policy" id="en" lang="en">
     <h2>Privacy Policy</h2>
-    <p class="muted">Effective date: December 22, 2026</p>
+    <p class="muted">Effective date: December 23, 2026</p>
     <p>SunnysideUp ("we") develops and operates the 밀물가계부 (Milmul Ledger) app (the "app"). This policy explains what information the app uses and how it is handled.</p>
 
     <h3>1. Information we collect directly</h3>
-    <p>The app has no sign-up or login and does not collect personal information such as your name, phone number or email. Your ledger entries (amount, merchant, card or account, time, category, memo), card spending targets, budget and notification settings, and the list of cards and accounts you chose not to record are stored only on your device and are never sent to our servers. We do not operate any server.</p>
+    <p>The app has no sign-up or login and does not collect personal information such as your name, phone number or email. Your ledger entries (amount, merchant, card or account, time, category, memo), card spending targets, budget and notification settings, and the list of cards and accounts you chose not to record are stored on your device. If you do not use "Shared ledger", this information never leaves your device. What is sent when you use the shared ledger is explained in section 5.</p>
 
     <h3>2. Notification access (automatic recording of payments)</h3>
     <p>If you allow notification access, the app checks the title and text of notifications that appear on your device and reads the amount, merchant, card or account and time from payment, deposit, withdrawal and transfer notifications, and records them in your ledger.</p>
@@ -107,40 +117,48 @@
     <p>Categories are assigned using a merchant dictionary built into the app, your own corrections and, where your device supports it, an AI model that runs on the device. Your entries are not sent to us or to any external server in this process.</p>
 
     <h3>4. Notifications</h3>
-    <p>Budget, large expense, daily and weekly summary, recurring payment and card target notifications are calculated and scheduled on your device. They are not sent to our servers, and each can be turned on or off in the app.</p>
+    <p>Budget, large expense, daily and weekly summary, recurring payment and card target notifications are calculated and scheduled on your device. Each can be turned on or off in the app. Notifications about entries from people you share with are explained in section 5.</p>
 
-    <h3>5. Backup (CSV export)</h3>
+    <h3>5. Shared ledger</h3>
+    <p>When you create an invite or join through one, up to four people use one ledger together. While you use this feature, information is handled as follows.</p>
+    <p>Shared entries, start day, carry-over, budget and category settings, and each person's name and profile photo are encrypted on the device (AES-256-GCM), stored in Google Firebase (Cloud Firestore, Seoul region) and delivered to the other members. The decryption key exists only on members' devices and is passed only through the invite link; neither we nor Google hold this key, so we cannot see the content. Cards and card spending targets, notification settings and ad-removal purchases stay on each person's own device and are not shared.</p>
+    <p>Operational information stored without encryption: a Firebase anonymous sign-in identifier (not linked to any name, email or phone number), the shared ledger identifier and member list, the time each batch was uploaded and who uploaded it, invite expiry time and whether it was used, and a device notification token (Firebase Cloud Messaging) for receiving notifications.</p>
+    <p>When someone you share with records an entry, a notification relay we run on Cloudflare Workers checks their sign-in token and the shared ledger identifier, then sends only a "new entries" signal to the other members' devices through Firebase Cloud Messaging. Each device then fetches and decrypts the entries itself and shows the notification. The relay neither receives nor stores entry content. You can turn this notification off in the app.</p>
+    <p>An invite link can be used once within 24 hours of being created. Batches of entries that every member has received are deleted from the server. When you leave a shared ledger, your name, photo and notification token are deleted, and when the last person leaves, the shared ledger is deleted. Entries on each person's own device remain after leaving.</p>
+
+    <h3>6. Backup (CSV export)</h3>
     <p>When you tap "Export to CSV", a file containing your entries, cards and spending targets, categories and notification settings is created and passed to the app or location you choose. From then on, that file is handled under the policies of the service you chose. When you tap "Restore from CSV", the CSV file you choose is read on your device and the entries on your device are replaced with the entries in that file. App data is not included in Android Auto Backup.</p>
 
-    <h3>6. Advertising (Google AdMob)</h3>
+    <h3>7. Advertising (Google AdMob) and service providers</h3>
     <p>The app shows ads using Google AdMob. Your ledger entries are not used for ads and are not shared with Google. Google may collect and process the following for ad delivery, measurement and fraud prevention: device identifiers such as the advertising ID, approximate location derived from the IP address, in-app activity such as ad views and clicks, and app performance, crash and device information.</p>
+    <p>If you use the shared ledger, Google LLC (Firebase: Cloud Firestore, Authentication, Cloud Messaging) stores and delivers the encrypted shared data and operational information described in section 5 until you leave or the shared ledger is deleted, and Cloudflare, Inc. (Cloudflare Workers) processes the sign-in token, shared ledger identifier and request IP address to deliver new-entry notifications; we do not store these separately. Their servers may be located outside Korea; Cloud Firestore data is stored in the Seoul region.</p>
     <p>In regions where the law requires it, such as the European Economic Area and the UK, the app asks for your consent through Google's consent form (UMP). See <a href="https://policies.google.com/technologies/partner-sites">Google's policy</a> for details.</p>
     <p>To turn off personalized ads or delete your advertising ID, use <em>Settings → Google → Ads</em> on your device.</p>
 
-    <h3>7. Purchases and reviews (Google Play)</h3>
+    <h3>8. Purchases and reviews (Google Play)</h3>
     <p>"Remove ads" is offered as a 1-month or 1-year subscription and as one-time Lifetime and Lifetime Supporter purchases, all processed by Google Play billing. We do not receive your card details; the app only checks with Google Play whether a purchase exists. You can cancel a subscription at any time in Google Play's subscription management.</p>
     <p>After you have opened the app three or more times, the app may ask Google Play once to show its review window. The review window is shown by Google Play, and the app does not receive the rating or review you leave.</p>
 
-    <h3>8. Children's privacy</h3>
+    <h3>9. Children's privacy</h3>
     <p>The app is not directed at children under 14. We do not knowingly collect children's personal information.</p>
 
-    <h3>9. Retention and deletion</h3>
-    <p>Entries and settings stored on your device are kept until you delete them or uninstall the app, and are deleted immediately on uninstall. Information collected by Google is retained and deleted under Google's policies.</p>
+    <h3>10. Retention and deletion</h3>
+    <p>Entries and settings stored on your device are kept until you delete them or uninstall the app, and are deleted immediately on uninstall. Information on the server for the shared ledger is deleted at the times described in section 5. Information collected by Google for ads is retained and deleted under Google's policies.</p>
 
-    <h3>10. Security</h3>
-    <p>We do not keep your personal information on any server. Ledger entries are stored only in the app's private storage, which other apps cannot read, and the app's network traffic (ads and purchases) is encrypted with HTTPS (TLS).</p>
+    <h3>11. Security</h3>
+    <p>Ledger entries are stored in the app's private storage, which other apps cannot read. Entries, settings, names and photos uploaded for the shared ledger are encrypted on the device before they are sent, so neither we nor Google can see their content. Server access is limited so that only members can read and write. All of the app's network traffic is encrypted with HTTPS (TLS).</p>
 
-    <h3>11. Your rights</h3>
-    <p>You can edit or delete entries in the app, turn off notification access, and delete all data stored on your device by uninstalling the app. You can reset or delete your advertising ID or opt out of personalized ads in your device settings. For other questions, contact us below.</p>
+    <h3>12. Your rights</h3>
+    <p>You can edit or delete entries in the app, turn off notification access, and delete all data stored on your device by uninstalling the app. When you leave a shared ledger, your name, photo and notification token on the server are deleted. You can reset or delete your advertising ID or opt out of personalized ads in your device settings. For other questions, contact us below.</p>
 
-    <h3>12. Contact</h3>
+    <h3>13. Contact</h3>
     <p>LIM HYEONSEONG (Representative)<br>
     Email: <a href="mailto:hgud55@gmail.com">hgud55@gmail.com</a></p>
 
-    <h3>13. Changes</h3>
+    <h3>14. Changes</h3>
     <p>If this policy changes, we will post the update on this page and revise the effective date.</p>
 
-    <h3>14. Company</h3>
+    <h3>15. Company</h3>
     <p>SunnysideUp (sole proprietorship) · Representative LIM HYEONSEONG · Business registration no. 189-36-01558<br>
     38-11 Sangam-ro 15-gil, #204, Gangdong-gu, Seoul (05261), Republic of Korea</p>
   </section>

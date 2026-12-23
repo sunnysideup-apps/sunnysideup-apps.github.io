@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sunnysideup.auto_ledger",
+      "sha256_cert_fingerprints": ["1C:E5:A3:52:B4:49:D0:F3:B8:33:33:74:60:25:07:03:53:B1:09:2F:B6:08:78:18:DB:C2:48:97:08:92:8A:0F"]
+    }
+  }
+]

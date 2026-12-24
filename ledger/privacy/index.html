@@ -26,7 +26,7 @@
   <!-- ===================== 한국어 ===================== -->
   <section class="policy" id="ko" lang="ko">
     <h2>개인정보처리방침</h2>
-    <p class="muted">시행일: 2026년 12월 23일</p>
+    <p class="muted">시행일: 2026년 12월 24일</p>
     <p>SunnysideUp(이하 "회사")은 「밀물가계부」 앱(이하 "앱")을 개발·운영합니다. 이 방침은 앱이 이용하는 정보와 그 처리 방법을 설명합니다.</p>
 
     <h3>1. 회사가 직접 수집하는 개인정보</h3>
@@ -48,7 +48,7 @@
 
     <h3>5. 가계부 함께 쓰기</h3>
     <p>이용자가 초대를 만들거나 받은 초대로 들어가면, 최대 4명이 하나의 가계부를 함께 씁니다. 이 기능을 쓰는 동안 다음과 같이 처리됩니다.</p>
-    <p>함께 쓰는 내역, 시작일·이월·예산·카테고리 설정, 각 사람의 이름과 프로필 사진은 기기에서 암호화(AES-256-GCM)한 뒤 Google Firebase(Cloud Firestore, 서울 리전)에 저장해 다른 구성원에게 전달합니다. 암호를 푸는 키는 구성원의 기기에만 있고, 초대 링크로만 전달되며, 회사와 Google은 이 키를 갖고 있지 않아 내용을 볼 수 없습니다. 카드와 카드 실적 기준, 알림 설정, 광고 제거 구매는 각자의 기기에만 남고 공유되지 않습니다.</p>
+    <p>함께 쓰는 내역, 시작일·이월·예산·카테고리 설정, 각 사람의 이름과 프로필 사진은 기기에서 암호화(AES-256-GCM)한 뒤 Google Firebase(Cloud Firestore, 서울 리전)에 저장해 다른 구성원에게 전달합니다. 암호를 푸는 키는 구성원의 기기에만 저장되고 초대 링크로 전달되며, 회사는 이 키를 갖고 있지 않아 내용을 볼 수 없습니다. 앱이 없는 사람이 초대 페이지에서 Google Play로 이동하면, 설치한 뒤 초대로 이어지도록 초대 링크의 비밀값이 Google Play 설치 정보(Install Referrer)를 거쳐 앱에 전달됩니다. 앱은 첫 실행 안내를 마치기 전에만 이 정보를 읽고, 초대를 여는 데만 씁니다. 카드와 카드 실적 기준, 알림 설정, 광고 제거 구매는 각자의 기기에만 남고 공유되지 않습니다.</p>
     <p>암호화되지 않고 저장되는 운영 정보는 Firebase 익명 로그인 식별자(이름·이메일·전화번호와 연결되지 않음), 공유 가계부 식별자와 구성원 목록, 기록을 올린 시각과 올린 사람의 식별자, 초대의 만료 시각과 사용 여부, 알림을 받기 위한 기기 알림 토큰(Firebase Cloud Messaging)입니다.</p>
     <p>함께 쓰는 사람이 기록하면, 회사가 Cloudflare Workers에서 운영하는 알림 중계 서버가 이용자의 로그인 토큰과 공유 가계부 식별자를 확인한 뒤, 다른 구성원의 기기에 "새 기록이 있음" 신호만 Firebase Cloud Messaging으로 보냅니다. 신호를 받은 기기가 기록을 직접 받아 풀어서 알림을 띄웁니다. 중계 서버는 기록 내용을 받지도 저장하지도 않습니다. 이 알림은 앱 설정에서 끌 수 있습니다.</p>
     <p>초대 링크는 만든 뒤 24시간 안에 한 번만 쓸 수 있습니다. 모든 구성원이 받아 간 기록 묶음은 서버에서 지웁니다. 공유 가계부에서 나가면 그 사람의 이름·사진·알림 토큰을 지우고, 마지막 사람이 나가면 공유 가계부를 지웁니다. 나간 뒤에도 각자의 기기에 있는 내역은 남습니다.</p>
@@ -99,7 +99,7 @@
   <!-- ===================== English ===================== -->
   <section class="policy" id="en" lang="en">
     <h2>Privacy Policy</h2>
-    <p class="muted">Effective date: December 23, 2026</p>
+    <p class="muted">Effective date: December 24, 2026</p>
     <p>SunnysideUp ("we") develops and operates the 밀물가계부 (Milmul Ledger) app (the "app"). This policy explains what information the app uses and how it is handled.</p>
 
     <h3>1. Information we collect directly</h3>
@@ -121,7 +121,7 @@
 
     <h3>5. Shared ledger</h3>
     <p>When you create an invite or join through one, up to four people use one ledger together. While you use this feature, information is handled as follows.</p>
-    <p>Shared entries, start day, carry-over, budget and category settings, and each person's name and profile photo are encrypted on the device (AES-256-GCM), stored in Google Firebase (Cloud Firestore, Seoul region) and delivered to the other members. The decryption key exists only on members' devices and is passed only through the invite link; neither we nor Google hold this key, so we cannot see the content. Cards and card spending targets, notification settings and ad-removal purchases stay on each person's own device and are not shared.</p>
+    <p>Shared entries, start day, carry-over, budget and category settings, and each person's name and profile photo are encrypted on the device (AES-256-GCM), stored in Google Firebase (Cloud Firestore, Seoul region) and delivered to the other members. The decryption key is stored only on members' devices and is passed through the invite link; we do not hold this key, so we cannot see the content. If someone without the app goes from the invite page to Google Play, the secret in the invite link is passed to the app through Google Play's install information (Install Referrer) so the invite can continue after installation. The app reads this information only before the first-run introduction is finished, and uses it only to open the invite. Cards and card spending targets, notification settings and ad-removal purchases stay on each person's own device and are not shared.</p>
     <p>Operational information stored without encryption: a Firebase anonymous sign-in identifier (not linked to any name, email or phone number), the shared ledger identifier and member list, the time each batch was uploaded and who uploaded it, invite expiry time and whether it was used, and a device notification token (Firebase Cloud Messaging) for receiving notifications.</p>
     <p>When someone you share with records an entry, a notification relay we run on Cloudflare Workers checks their sign-in token and the shared ledger identifier, then sends only a "new entries" signal to the other members' devices through Firebase Cloud Messaging. Each device then fetches and decrypts the entries itself and shows the notification. The relay neither receives nor stores entry content. You can turn this notification off in the app.</p>
     <p>An invite link can be used once within 24 hours of being created. Batches of entries that every member has received are deleted from the server. When you leave a shared ledger, your name, photo and notification token are deleted, and when the last person leaves, the shared ledger is deleted. Entries on each person's own device remain after leaving.</p>
